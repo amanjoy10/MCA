@@ -1,0 +1,16 @@
+XL vs opt XL:
+
+- UI and app integration using streamlit
+- the optimized version has a cache management setup at st.cache_resources which helps speed up repeated model loading without unnecessarily reading SDXL again.
+- moves hardware or resource management upfront by emptying cache using torch.cuda.empty.cache before each generation.
+- introduces a style dictionary which allows us to choose from a list of styles like photo,comic, 3D etc
+-calls .enable_xformers_memory_efficient_attention() on the loaded model, which helps speed up and optimize memory for SDXL on GPUs
+
+
+
+Differences:
+
+SD 1.5, 2.0, 2.1 use StableDiffusionPipeline
+SD XL uses StableDiffusionXLPipeline (due to architecture difference).
+
+
